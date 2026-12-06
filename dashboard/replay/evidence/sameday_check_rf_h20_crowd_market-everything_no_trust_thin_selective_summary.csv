@@ -1,0 +1,7 @@
+cell,horizon,arm,model,coverage,acc,up,best_const,sell_prec,buy_prec,n,rounds,ahead
+thin,20,crowd_market,rf,0.1,0.6164,0.4742,0.6538,0.6169,0.5346,1318.5,14,4
+thin,20,crowd_market,rf,0.2,0.5935,0.4775,0.6337,0.6095,0.5696,1994.3571,14,5
+thin,20,crowd_market,rf,0.5,0.5639,0.4571,0.6096,0.6107,0.5085,4002.8571,14,3
+thin,20,everything_no_trust,rf,0.1,0.6419,0.4151,0.6284,0.6979,0.5913,938.3571,14,10
+thin,20,everything_no_trust,rf,0.2,0.6204,0.4348,0.6044,0.6721,0.5769,1728.3571,14,10
+thin,20,everything_no_trust,rf,0.5,0.5911,0.4509,0.6084,0.6334,0.5345,3845.8571,14,6

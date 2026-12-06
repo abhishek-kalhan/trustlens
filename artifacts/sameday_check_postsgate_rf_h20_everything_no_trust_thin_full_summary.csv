@@ -1,0 +1,2 @@
+cell,horizon,arm,model,acc,precision,recall,f1,mcc,auc,always_up,best_const,n_test,rounds_auc_above
+thin,20,everything_no_trust,rf,0.5669,0.5177,0.5128,0.4955,0.1178,0.5831,0.4502,0.6019,7132.2667,14

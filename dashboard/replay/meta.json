@@ -1,0 +1,40 @@
+{
+  "built": "2026-10-04T20:43:30",
+  "control_recomputed": 0.513774,
+  "control_recorded": 0.5138,
+  "control_label": "raw trust-spread, 1-day horizon, mean AUC over the 16 walk-forward rounds, Busy 300",
+  "coverage": 0.1,
+  "tercile_edges": [
+    {
+      "cutoff": "2022-01-01",
+      "lo": 0.391304347826087,
+      "hi": 0.5,
+      "n_scored": 247908
+    },
+    {
+      "cutoff": "2022-04-01",
+      "lo": 0.391304347826087,
+      "hi": 0.5,
+      "n_scored": 259780
+    },
+    {
+      "cutoff": "2022-07-01",
+      "lo": 0.3904494382022472,
+      "hi": 0.5,
+      "n_scored": 267174
+    },
+    {
+      "cutoff": "2022-10-01",
+      "lo": 0.39080459770114945,
+      "hi": 0.5,
+      "n_scored": 275925
+    }
+  ],
+  "rows": {
+    "stockdays": 64280,
+    "series": 359822,
+    "prices": 465430,
+    "authors": 1050787,
+    "history": 1835487
+  }
+}

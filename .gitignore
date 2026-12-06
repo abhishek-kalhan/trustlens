@@ -1,0 +1,97 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+npm-debug.log
+
+# Data / model artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+data/raw/
+data/checkpoints/
+data/probe/
+data/
+*.pt
+*.bin
+wandb/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+*.key
+
+# TrustLens runtime artifacts (backfill/collector logs, process files, caches)
+*.log
+backfill_pid.txt
+sector_cache.json
+
+# Planning docs and slide notes - binary Office files, not code or reproducibility data
+Documents/
+
+# Session/bridge artifacts (not project files)
+.fuse_hidden*
+_to_delete/
+# Milestone 7 sequence extract and run log (rebuildable, not source)
+artifacts/model_features.csv.gz
+artifacts/trading_calendar.csv.gz
+
+# Large caches and profiling artifacts (rebuildable, never source)
+trust_pit_rows.pkl
+*.prof
+*.db-journal
+
+# Milestone 8 intermediate signal dumps and predictions (rebuildable, large)
+artifacts/*_signal*.csv.gz
+artifacts/predictions.csv
+artifacts/predictions_h3.csv
+
+# Milestone 9: per-row model prediction dumps (rebuildable from the committed
+# scripts; 10-21 MB each). Same rule as predictions.csv / predictions_h3.csv above.
+artifacts/predictions_*
+artifacts/p3_pred_*.csv.gz
+
+# Milestone 9: large rebuildable extracts. model_features.csv.gz is already
+# ignored above; these follow the same rule. The Tier B extracts are NOT
+# ignored, because the holdout extract is part of the registered result.
+artifacts/model_features_fade.csv.gz
+artifacts/sector_expert_calls.csv.gz
+
+# Slide decks and presenter scripts. Same rule as Documents/ above:
+# binary Office files, not code or reproducibility data.
+Claude outputs/
+
+# Superseded run-log backups, predate the m8 tag, not read by any script
+artifacts/lstm_runs_backup.csv
+artifacts/lstm_runs_h3_backup.csv
+
+# Chart renderings. Six of these have no generating script in the repo, so they
+# are not reproducible from a clean checkout; the CSV beside each one is the
+# result of record. m8_trust_constructions.png is rebuildable from
+# m8_results_figure.py and is regenerated on demand rather than committed.
+artifacts/*.png
+
+# Unreviewed dashboard pages, kept local until review. app.py imports each
+# inside try/except, so the deployed app runs without them.
+dashboard/views/calls.py
+dashboard/views/authors.py
+.claude/
+
+# Per-author files (StockTwits account IDs). Only the disabled Author explorer
+# page reads them, so they stay out of the public repo even after a rebuild.
+dashboard/replay/authors.parquet
+dashboard/replay/author_history.parquet

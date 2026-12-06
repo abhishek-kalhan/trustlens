@@ -1,0 +1,8 @@
+# POST-HOC robustness intervals for H3 and H4 signal levels; the declared gap inference lives in expansion_spread_ci.csv
+signal,horizon,level,ci_lo,ci_hi,p_vs_half,draws,rounds_used,rounds_above,cell,method
+spread,1,0.5137737619478058,0.5101881756549113,0.5175364358919282,0.001,1000,16,15,power300,clustered bootstrap over whole tickers
+crowd,1,0.48646009037841736,0.4821172828907397,0.49092919475975016,0.001,1000,16,2,power300,clustered bootstrap over whole tickers
+spread,3,0.5144077751451854,0.5100862344454261,0.5192285014601902,0.001,1000,16,15,power300,clustered bootstrap over whole tickers
+crowd,3,0.4800705641735843,0.47463661304140164,0.48541482133149216,0.001,1000,16,2,power300,clustered bootstrap over whole tickers
+spread,20,0.5169714104091443,0.5102162474672512,0.5239564864529765,0.001,1000,16,14,power300,clustered bootstrap over whole tickers
+crowd,20,0.46004048742898523,0.449521638262743,0.4699568401789925,0.001,1000,16,0,power300,clustered bootstrap over whole tickers

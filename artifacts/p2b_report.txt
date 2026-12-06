@@ -1,0 +1,275 @@
+
+P2b DECISION OUTPUT. Precision on calls, with always-up on the same called rows beside it.
+edge_up is precision on up-calls minus always-up on those rows. edge_down is precision on
+down-calls minus always-down on those rows. Rounds won counts rounds with a positive edge.
+
+tierb_preclose h3 logistic crowd_market   band insample   [A10, the 3-day social cell]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5200   2708    0.556   0.534  +0.021   8/10   2492    0.495   0.466  +0.029   8/10
+   50.0%    2600   1346    0.568   0.532  +0.036   9/10   1254    0.547   0.468  +0.078   9/10
+   30.1%    1563    795    0.607   0.552  +0.055   8/10    768    0.501   0.448  +0.058   8/9 
+   20.1%    1045    508    0.632   0.560  +0.072   9/10    537    0.507   0.440  +0.070   9/9 
+   10.1%     525    222    0.683   0.574  +0.109   9/10    303    0.493   0.426  +0.071   9/9 
+
+tierb_preclose h3 logistic crowd_market   band walkforward   [A10, the 3-day social cell]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5200   2708    0.556   0.534  +0.021   8/10   2492    0.495   0.466  +0.029   8/10
+   49.4%    2326   1211    0.579   0.534  +0.045   8/9    1115    0.521   0.466  +0.056   8/9 
+   30.1%    1416    762    0.608   0.545  +0.063   8/9     654    0.542   0.455  +0.087   8/9 
+   20.8%     975    547    0.667   0.572  +0.094   9/9     428    0.544   0.428  +0.117   9/9 
+   12.1%     563    326    0.695   0.584  +0.116   6/8     237    0.481   0.416  +0.075   6/8 
+
+tierb_preclose h3 svm_linear crowd_market   band insample   [A10, linear SVM agrees]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5200   2710    0.556   0.534  +0.021   8/10   2490    0.495   0.466  +0.029   8/10
+   50.0%    2600   1344    0.567   0.531  +0.036   9/10   1256    0.546   0.469  +0.077   9/10
+   30.1%    1563    792    0.608   0.552  +0.056   8/10    771    0.502   0.448  +0.058   8/9 
+   20.1%    1045    507    0.631   0.560  +0.071   9/10    538    0.506   0.440  +0.070   9/9 
+   10.1%     525    222    0.683   0.570  +0.112   9/10    303    0.498   0.430  +0.072   9/9 
+
+tierb_preclose h3 svm_linear crowd_market   band walkforward   [A10, linear SVM agrees]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5200   2710    0.556   0.534  +0.021   8/10   2490    0.495   0.466  +0.029   8/10
+   49.5%    2334   1219    0.576   0.535  +0.041   8/9    1115    0.518   0.465  +0.053   8/9 
+   30.3%    1425    766    0.611   0.546  +0.065   8/9     659    0.542   0.454  +0.088   8/9 
+   20.9%     983    551    0.663   0.572  +0.090   9/9     432    0.543   0.428  +0.115   9/9 
+   12.2%     569    330    0.697   0.585  +0.116   7/8     239    0.537   0.415  +0.122   7/9 
+
+tierb_preclose h3 logistic crowd_only   band insample   [A10 control, crowd alone]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5200   2891    0.549   0.534  +0.015   6/10   2309    0.486   0.466  +0.020   6/10
+   50.0%    2602   1482    0.560   0.535  +0.025   9/10   1120    0.501   0.465  +0.037   9/10
+   30.2%    1568    886    0.577   0.552  +0.025   8/10    682    0.481   0.448  +0.033   8/10
+   20.3%    1058    541    0.571   0.553  +0.017   7/10    517    0.475   0.447  +0.028   7/10
+   10.5%     545    224    0.548   0.554  -0.006   5/10    321    0.459   0.446  +0.013   5/10
+
+tierb_preclose h3 logistic crowd_only   band walkforward   [A10 control, crowd alone]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5200   2891    0.549   0.534  +0.015   6/10   2309    0.486   0.466  +0.020   6/10
+   49.5%    2339   1340    0.563   0.536  +0.027   8/9     999    0.502   0.464  +0.038   8/9 
+   31.1%    1473    826    0.552   0.539  +0.013   7/9     647    0.478   0.461  +0.017   7/9 
+   19.6%     930    458    0.547   0.541  +0.013   5/8     472    0.483   0.459  +0.023   5/9 
+   11.3%     533    251    0.553   0.585  -0.003   5/8     282    0.455   0.415  +0.040   5/9 
+
+tierb_preclose h20 logistic market_only   band insample   [A9, the market's own move]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5064   2344    0.618   0.566  +0.053  10/10   2720    0.474   0.434  +0.040  10/10
+   50.2%    2544   1200    0.666   0.576  +0.090   9/10   1344    0.463   0.424  +0.069   9/9 
+   30.8%    1560    760    0.666   0.553  +0.114   9/10    800    0.519   0.447  +0.107   9/9 
+   20.5%    1040    472    0.674   0.546  +0.105   7/9     568    0.498   0.454  +0.084   7/8 
+   10.9%     552    216    0.667   0.521  +0.133   6/8     336    0.525   0.479  +0.078   6/8 
+
+tierb_preclose h20 logistic market_only   band walkforward   [A9, the market's own move]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5064   2344    0.618   0.566  +0.053  10/10   2720    0.474   0.434  +0.040  10/10
+   49.7%    2008    992    0.671   0.555  +0.115   8/8    1016    0.524   0.445  +0.079   8/8 
+   31.4%    1264    680    0.692   0.542  +0.105   6/7     584    0.536   0.458  +0.112   6/7 
+   24.3%     976    560    0.696   0.543  +0.111   5/7     416    0.509   0.457  +0.090   5/6 
+   19.6%     688    400    0.698   0.594  +0.126   4/6     288    0.435   0.406  +0.085   4/5 
+
+tierb_preclose h20 svm_linear market_only   band insample   [A9, linear SVM agrees]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5064   2336    0.618   0.566  +0.052  10/10   2728    0.474   0.434  +0.039  10/10
+   50.2%    2544   1200    0.666   0.576  +0.090   9/10   1344    0.463   0.424  +0.069   9/9 
+   30.8%    1560    760    0.667   0.553  +0.114   9/10    800    0.519   0.447  +0.107   9/9 
+   20.5%    1040    472    0.674   0.546  +0.105   7/9     568    0.498   0.454  +0.084   7/8 
+   10.9%     552    216    0.667   0.521  +0.133   6/8     336    0.525   0.479  +0.078   6/8 
+
+tierb_preclose h20 svm_linear market_only   band walkforward   [A9, linear SVM agrees]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5064   2336    0.618   0.566  +0.052  10/10   2728    0.474   0.434  +0.039  10/10
+   49.9%    2016   1000    0.670   0.556  +0.115   8/8    1016    0.524   0.444  +0.079   8/8 
+   31.4%    1264    688    0.693   0.543  +0.106   6/7     576    0.536   0.457  +0.113   6/7 
+   24.5%     984    568    0.693   0.543  +0.108   5/7     416    0.509   0.457  +0.090   5/6 
+   19.8%     696    400    0.698   0.592  +0.128   4/6     296    0.435   0.408  +0.082   4/5 
+
+tierb_preclose h20 logistic crowd_only   band insample   [A9 control, crowd alone]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5064   3571    0.546   0.566  -0.019   1/10   1493    0.387   0.434  -0.047   1/10
+   50.0%    2533   1873    0.533   0.563  -0.030   1/10    660    0.359   0.437  -0.078   1/10
+   30.1%    1523   1080    0.548   0.589  -0.041   0/10    443    0.321   0.411  -0.089   0/10
+   20.1%    1020    691    0.575   0.619  -0.044   1/10    329    0.312   0.381  -0.069   1/10
+   10.4%     525    320    0.557   0.627  -0.069   2/10    205    0.303   0.373  -0.070   2/10
+
+tierb_preclose h20 logistic crowd_only   band walkforward   [A9 control, crowd alone]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5064   3571    0.546   0.566  -0.019   1/10   1493    0.387   0.434  -0.047   1/10
+   44.6%    2055   1507    0.562   0.582  -0.020   2/9     548    0.363   0.418  -0.055   2/9 
+   27.8%    1288    902    0.580   0.605  -0.024   1/9     386    0.326   0.395  -0.069   1/9 
+   19.4%     900    621    0.574   0.620  -0.046   1/9     279    0.311   0.380  -0.069   1/9 
+   10.9%     512    348    0.515   0.612  -0.097   1/9     164    0.309   0.388  -0.079   1/9 
+
+tierb_preclose h1 logistic crowd_market   band insample   [next day, the best 1-day cell]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5216   2681    0.532   0.520  +0.012   8/10   2535    0.492   0.480  +0.012   8/10
+   50.0%    2608   1322    0.537   0.514  +0.022   8/10   1286    0.506   0.486  +0.020   8/10
+   30.1%    1568    805    0.526   0.519  +0.007   6/10    763    0.487   0.481  +0.006   6/10
+   20.1%    1048    569    0.539   0.517  +0.022   8/10    479    0.515   0.483  +0.031   8/10
+   10.1%     527    313    0.556   0.515  +0.041   8/10    214    0.507   0.485  +0.047   8/9 
+
+tierb_preclose h1 logistic crowd_market   band walkforward   [next day, the best 1-day cell]
+     cov  called     up  prec_up    base    edge    won   down  prec_dn    base    edge    won
+  100.0%    5216   2681    0.532   0.520  +0.012   8/10   2535    0.492   0.480  +0.012   8/10
+   48.0%    2269   1189    0.515   0.508  +0.006   6/9    1080    0.499   0.492  +0.007   6/9 
+   29.9%    1410    766    0.549   0.513  +0.036   5/9     644    0.514   0.487  +0.028   5/9 
+   22.2%    1049    597    0.603   0.583  +0.020   6/9     452    0.495   0.417  +0.026   6/8 
+   13.7%     643    406    0.579   0.577  +0.001   4/9     237    0.443   0.423  -0.033   4/8 
+
+Best cells by up-call edge, walkforward band, coverage at or below 30 percent,
+at least 8 contributing rounds, every configuration still in p2b_calls.csv:
+  tierb            h20  svm_linear  everything_lags  cov  9.0% prec_up 0.745 base 0.583 edge +0.161 won 7/9
+  tierb            h20  logistic    everything_lags  cov  8.7% prec_up 0.739 base 0.584 edge +0.156 won 7/9
+  tierb            h20  logistic    crowd_market     cov 29.7% prec_up 0.682 base 0.542 edge +0.139 won 9/9
+  tierb            h20  svm_linear  crowd_market     cov 29.8% prec_up 0.683 base 0.544 edge +0.139 won 9/9
+  tierb            h3   svm_linear  everything_lags  cov  8.8% prec_up 0.624 base 0.495 edge +0.130 won 8/9
+  tierb            h3   lgbm        everything       cov  8.7% prec_up 0.650 base 0.527 edge +0.123 won 9/9
+  tierb            h3   logistic    crowd_market     cov 11.4% prec_up 0.684 base 0.563 edge +0.121 won 9/9
+  tierb            h3   svm_linear  crowd_market     cov 11.5% prec_up 0.684 base 0.564 edge +0.120 won 9/9
+  tierb            h20  rf          market_only      cov 31.9% prec_up 0.678 base 0.535 edge +0.119 won 8/8
+  tierb_preclose   h20  rf          market_only      cov 31.9% prec_up 0.678 base 0.535 edge +0.119 won 8/8
+  tierb_preclose   h3   svm_linear  crowd_market     cov 12.2% prec_up 0.697 base 0.585 edge +0.116 won 7/8
+  tierb_preclose   h3   logistic    crowd_market     cov 12.1% prec_up 0.695 base 0.584 edge +0.116 won 6/8
+
+MONEY SIDE. Long-only books in excess of RF, long-short as is. Alpha against the
+Fama-French five factors, Newey-West 5 lags. For a long-only book the column that
+matters is the last pair, alpha against the equal-weight 8, because the universe
+carries alpha of its own. A long-short book is self-financing so it has no
+vs-benchmark column (n/a); a long-only book that holds the benchmark itself
+whenever it is invested is marked 'timing only' for the same reason.
+
+tierb_preclose h3 logistic crowd_market   [A10, the 3-day social cell]
+          leg    cov  in mkt   ret/yr    bench  alpha/yr      t   beta  vs bench/yr      t
+    long_only   100%     79%   +26.3%   +20.0%     +8.2%   0.93   0.86       +11.0%   1.58
+    long_only    50%     58%    +8.9%   +20.0%     -7.2%  -0.86   0.71        -4.5%  -0.53
+    long_only    30%     47%   +10.0%   +20.0%     -5.0%  -0.66   0.60        -2.3%  -0.27
+    long_only    20%     38%   +16.8%   +20.0%     +3.1%   0.47   0.56        +5.8%   0.76
+    long_only    10%     24%   +16.6%   +20.0%     +4.8%   0.94   0.46        +7.5%   0.99
+   long_short   100%     81%    +8.5%   +20.0%     +4.0%   0.56   0.32          n/a       
+   long_short    50%     74%    +6.1%   +20.0%     +1.5%   0.16   0.32          n/a       
+   long_short    30%     72%   +13.3%   +20.0%    +10.7%   1.01   0.21          n/a       
+   long_short    20%     67%    +9.8%   +20.0%     +6.1%   0.55   0.33          n/a       
+   long_short    10%     54%   +13.3%   +20.0%    +11.1%   1.08   0.28          n/a       
+
+tierb_preclose h3 svm_linear crowd_market   [A10, linear SVM agrees]
+          leg    cov  in mkt   ret/yr    bench  alpha/yr      t   beta  vs bench/yr      t
+    long_only   100%     79%   +26.4%   +20.0%     +8.4%   0.95   0.86       +11.1%   1.60
+    long_only    50%     59%    +8.6%   +20.0%     -7.7%  -0.91   0.71        -4.9%  -0.58
+    long_only    30%     47%   +10.0%   +20.0%     -5.0%  -0.66   0.61        -2.3%  -0.27
+    long_only    20%     38%   +17.3%   +20.0%     +3.6%   0.54   0.56        +6.3%   0.83
+    long_only    10%     24%   +17.1%   +20.0%     +5.2%   1.03   0.46        +8.0%   1.05
+   long_short   100%     81%    +8.5%   +20.0%     +4.0%   0.55   0.32          n/a       
+   long_short    50%     74%    +5.2%   +20.0%     +0.6%   0.06   0.33          n/a       
+   long_short    30%     72%   +13.8%   +20.0%    +11.2%   1.06   0.22          n/a       
+   long_short    20%     67%   +10.5%   +20.0%     +6.7%   0.60   0.33          n/a       
+   long_short    10%     55%   +14.5%   +20.0%    +12.3%   1.20   0.28          n/a       
+
+tierb_preclose h3 logistic crowd_only   [A10 control, crowd alone]
+          leg    cov  in mkt   ret/yr    bench  alpha/yr      t   beta  vs bench/yr      t
+    long_only   100%     81%   +22.7%   +20.0%     +5.4%   0.69   0.80        +8.2%   1.31
+    long_only    50%     74%   +25.8%   +20.0%     +9.9%   1.06   0.69       +12.6%   1.44
+    long_only    30%     70%   +16.0%   +20.0%     -0.4%  -0.04   0.66        +2.4%   0.24
+    long_only    20%     54%    +9.0%   +20.0%     -6.1%  -0.69   0.60        -3.4%  -0.34
+    long_only    10%     39%   +13.2%   +20.0%     -0.2%  -0.02   0.46        +2.6%   0.30
+   long_short   100%     81%    +4.4%   +20.0%     +9.1%   1.49  -0.31          n/a       
+   long_short    50%     74%    +9.6%   +20.0%    +15.3%   1.77  -0.35          n/a       
+   long_short    30%     74%    +8.1%   +20.0%    +14.3%   1.44  -0.39          n/a       
+   long_short    20%     71%    +3.9%   +20.0%    +12.4%   0.94  -0.48          n/a       
+   long_short    10%     59%    +7.1%   +20.0%    +15.0%   1.45  -0.45          n/a       
+
+tierb_preclose h20 logistic market_only   [A9, the market's own move]
+          leg    cov  in mkt   ret/yr    bench  alpha/yr      t   beta  vs bench/yr      t
+    long_only   100%     73%   +22.9%   +20.0%     +4.1%   0.57   0.91        +6.8%   1.34
+    long_only    50%     42%   +14.0%   +20.0%     -2.0%  -0.29   0.74        +0.8%   0.12
+    long_only    30%     34%   +14.8%   +20.0%     -0.3%  -0.05   0.70        +2.4%   0.37
+    long_only    20%     29%   +16.4%   +20.0%     +2.2%   0.33   0.66        +5.0%   0.74
+    long_only    10%     23%   +11.0%   +20.0%     -2.7%  -0.40   0.62        +0.0%   0.01
+   long_short   100%     80%    +6.9%   +20.0%     +1.3%   0.16   0.40          n/a       
+   long_short    50%     62%    +7.6%   +20.0%     +1.6%   0.19   0.45          n/a       
+   long_short    30%     55%    +5.6%   +20.0%     -1.1%  -0.13   0.51          n/a       
+   long_short    20%     46%    +2.9%   +20.0%     -3.8%  -0.49   0.53          n/a       
+   long_short    10%     37%    -0.9%   +20.0%     -8.2%  -1.05   0.53          n/a       
+  note: this book holds the equal-weight benchmark itself whenever it is invested, because the arm's features are market-wide and give all 8 tickers the same probability. Its only decision is in or out, so there is no selection alpha to measure, only timing.
+
+tierb_preclose h20 svm_linear market_only   [A9, linear SVM agrees]
+          leg    cov  in mkt   ret/yr    bench  alpha/yr      t   beta  vs bench/yr      t
+    long_only   100%     73%   +23.1%   +20.0%     +4.3%   0.59   0.91        +7.0%   1.37
+    long_only    50%     42%   +13.9%   +20.0%     -2.1%  -0.30   0.74        +0.7%   0.11
+    long_only    30%     34%   +14.7%   +20.0%     -0.5%  -0.07   0.71        +2.3%   0.35
+    long_only    20%     29%   +16.7%   +20.0%     +2.5%   0.37   0.67        +5.3%   0.78
+    long_only    10%     23%   +11.0%   +20.0%     -2.7%  -0.40   0.62        +0.0%   0.01
+   long_short   100%     80%    +6.7%   +20.0%     +1.1%   0.14   0.40          n/a       
+   long_short    50%     62%    +7.5%   +20.0%     +1.5%   0.18   0.45          n/a       
+   long_short    30%     55%    +5.5%   +20.0%     -1.2%  -0.14   0.51          n/a       
+   long_short    20%     46%    +3.4%   +20.0%     -3.4%  -0.43   0.53          n/a       
+   long_short    10%     37%    -0.9%   +20.0%     -8.2%  -1.05   0.53          n/a       
+  note: this book holds the equal-weight benchmark itself whenever it is invested, because the arm's features are market-wide and give all 8 tickers the same probability. Its only decision is in or out, so there is no selection alpha to measure, only timing.
+
+tierb_preclose h20 logistic crowd_only   [A9 control, crowd alone]
+          leg    cov  in mkt   ret/yr    bench  alpha/yr      t   beta  vs bench/yr      t
+    long_only   100%     80%   +15.7%   +20.0%     -3.7%  -0.49   0.98        -1.0%  -0.19
+    long_only    50%     72%   +14.9%   +20.0%     -3.0%  -0.39   0.83        -0.2%  -0.04
+    long_only    30%     67%   +12.0%   +20.0%     -5.3%  -0.62   0.75        -2.6%  -0.32
+    long_only    20%     67%    +9.6%   +20.0%     -8.6%  -0.95   0.74        -5.9%  -0.67
+    long_only    10%     54%    +8.6%   +20.0%     -8.9%  -0.93   0.70        -6.2%  -0.63
+   long_short   100%     80%    -1.1%   +20.0%     -7.3%  -1.59   0.44          n/a       
+   long_short    50%     72%    -0.3%   +20.0%     -4.2%  -0.76   0.28          n/a       
+   long_short    30%     72%    -3.2%   +20.0%     -4.5%  -0.72   0.13          n/a       
+   long_short    20%     71%    -4.5%   +20.0%     -5.9%  -0.86   0.11          n/a       
+   long_short    10%     68%    -1.5%   +20.0%     +2.4%   0.24  -0.13          n/a       
+
+tierb_preclose h1 logistic crowd_market   [next day, the best 1-day cell]
+          leg    cov  in mkt   ret/yr    bench  alpha/yr      t   beta  vs bench/yr      t
+    long_only   100%     60%   +25.3%   +20.0%    +10.1%   1.13   0.72       +12.9%   1.60
+    long_only    50%     33%    +7.6%   +20.0%     -6.0%  -0.85   0.60        -3.3%  -0.38
+    long_only    30%     22%    +2.9%   +20.0%    -10.9%  -1.56   0.54        -8.2%  -0.95
+    long_only    20%     18%    +7.6%   +20.0%     -3.6%  -0.58   0.41        -0.8%  -0.10
+    long_only    10%     12%    +6.1%   +20.0%     -3.7%  -0.73   0.33        -1.0%  -0.13
+   long_short   100%     81%   +11.9%   +20.0%     +8.2%   0.90   0.32          n/a       
+   long_short    50%     61%    +4.1%   +20.0%     +0.7%   0.07   0.33          n/a       
+   long_short    30%     44%    -0.6%   +20.0%     -6.6%  -0.65   0.39          n/a       
+   long_short    20%     34%    +0.4%   +20.0%     -3.8%  -0.46   0.31          n/a       
+   long_short    10%     22%    -2.1%   +20.0%     -6.4%  -0.81   0.27          n/a       
+
+The long-short book is NOT dollar-neutral: it is long every up-call and short every
+down-call, equal weight across whatever is open, so its net exposure is whatever the
+calls imply and its beta is reported beside it. It is the buy/sell output traded
+literally, not a market-neutral construction.
+
+Books meeting the C14 reading rule. Long-only needs alpha t > 2 AND vs-bench t > 2;
+long-short is self-financing so its own alpha t > 2 is the test:
+  tierb h1 logistic crowd_market long_only insample cov 100%: alpha +21.8% t 2.25, vs bench +24.6% t 2.87
+  tierb h1 logistic crowd_market long_short insample cov 100%: alpha +24.2% t 2.90
+  tierb h1 logistic crowd_market long_only walkforward cov 100%: alpha +21.8% t 2.25, vs bench +24.6% t 2.87
+  tierb h1 logistic crowd_market long_short walkforward cov 100%: alpha +24.2% t 2.90
+  tierb h1 logistic crowd_only long_short insample cov 100%: alpha +26.1% t 3.32
+  tierb h1 logistic crowd_only long_short insample cov 50%: alpha +27.3% t 2.28
+  tierb h1 logistic crowd_only long_short insample cov 30%: alpha +26.6% t 2.14
+  tierb h1 logistic crowd_only long_short walkforward cov 100%: alpha +26.1% t 3.32
+  tierb h1 logistic crowd_only long_short walkforward cov 50%: alpha +23.3% t 2.08
+  tierb h1 logistic crowd_only long_short walkforward cov 30%: alpha +29.4% t 2.10
+  tierb h1 logistic crowd_only long_short walkforward cov 20%: alpha +26.1% t 2.19
+  tierb h1 svm_linear crowd_market long_only insample cov 100%: alpha +21.7% t 2.24, vs bench +24.4% t 2.85
+  tierb h1 svm_linear crowd_market long_short insample cov 100%: alpha +23.7% t 2.84
+  tierb h1 svm_linear crowd_market long_only walkforward cov 100%: alpha +21.7% t 2.24, vs bench +24.4% t 2.85
+  tierb h1 svm_linear crowd_market long_short walkforward cov 100%: alpha +23.7% t 2.84
+  tierb h1 svm_linear crowd_only long_short insample cov 100%: alpha +26.2% t 3.34
+  tierb h1 svm_linear crowd_only long_short insample cov 50%: alpha +27.7% t 2.34
+  tierb h1 svm_linear crowd_only long_short insample cov 30%: alpha +28.0% t 2.28
+  tierb h1 svm_linear crowd_only long_short walkforward cov 100%: alpha +26.2% t 3.34
+  tierb h1 svm_linear crowd_only long_short walkforward cov 50%: alpha +22.6% t 2.01
+  tierb h1 svm_linear crowd_only long_short walkforward cov 30%: alpha +29.3% t 2.11
+  tierb h1 svm_linear crowd_only long_short walkforward cov 20%: alpha +26.9% t 2.27
+  tierb h3 logistic crowd_only long_short insample cov 100%: alpha +15.7% t 2.48
+  tierb h3 logistic crowd_only long_short insample cov 50%: alpha +19.9% t 2.24
+  tierb h3 logistic crowd_only long_short walkforward cov 100%: alpha +15.7% t 2.48
+  tierb h3 logistic crowd_only long_short walkforward cov 50%: alpha +20.5% t 2.28
+  tierb h3 logistic crowd_only long_short walkforward cov 10%: alpha +24.2% t 2.00
+  tierb h3 logistic trust_spread long_short walkforward cov 10%: alpha +26.6% t 2.27
+  tierb h3 svm_linear crowd_only long_short insample cov 100%: alpha +15.7% t 2.49
+  tierb h3 svm_linear crowd_only long_short insample cov 50%: alpha +20.0% t 2.25
+  tierb h3 svm_linear crowd_only long_short walkforward cov 100%: alpha +15.7% t 2.49
+  tierb h3 svm_linear crowd_only long_short walkforward cov 50%: alpha +20.7% t 2.31
+  tierb h3 svm_linear crowd_only long_short walkforward cov 10%: alpha +24.2% t 2.00
+  tierb_preclose h1 logistic crowd_only long_short insample cov 50%: alpha +22.2% t 2.00
+
+  Of these, 33 are on the all-posts extract and 1 on the pre-close extract. Horizons: h1 23, h3 11, h20 0

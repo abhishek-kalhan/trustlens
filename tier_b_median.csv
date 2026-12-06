@@ -1,0 +1,9 @@
+sector,ticker,name,density,stability
+Communication Services,SNAP,Snap Inc.,72.5,0.4827586206896552
+Consumer Cyclical,CCL,Carnival Corporation Ltd.,92.25,0.34688346883468835
+Consumer Defensive,COST,Costco Wholesale Corporation,18.0,0.7222222222222222
+Energy,OXY,Occidental Petroleum Corporatio,42.75,0.3508771929824561
+Financial Services,PYPL,"PayPal Holdings, Inc.",35.0,0.37142857142857144
+Healthcare,SLS,"SELLAS Life Sciences Group, Inc",39.25,0.4968152866242038
+Industrials,PLUG,"Plug Power, Inc.",114.5,0.38427947598253276
+Technology,SHOP,Shopify Inc.,62.0,0.6451612903225806

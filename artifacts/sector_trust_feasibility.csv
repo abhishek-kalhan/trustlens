@@ -1,0 +1,2 @@
+unmapped_rows,total_calls,authors_total,authors_eligible_pooled,authors_eligible_any_sector,author_sector_pairs_eligible,scored_share_pooled,scored_share_sector,median_sectors_per_eligible_author,mean_top_sector_share,median_top_sector_share,single_sector_authors,single_sector_call_share
+0,741987,57722,13341,9449,15383,0.837131917405561,0.6811601820517071,4.0,0.6339838104398587,0.5959595959595959,2741,0.15736362597220277

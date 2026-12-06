@@ -1,0 +1,10 @@
+horizon,test,registered,w,p,n
+1,technical > 50%,True,36.0,0.6044921875,12
+1,sentiment > 50%,True,29.0,0.64990234375,11
+1,trust > 50%,True,57.0,0.01611328125,11
+1,trust_technical > 50%,True,31.0,0.74072265625,12
+1,trust > sentiment,True,59.0,0.064697265625,12
+1,technical > majority class,False,2.0,0.99951171875,12
+1,sentiment > majority class,False,2.0,0.99951171875,12
+1,trust > majority class,False,8.0,0.995361328125,12
+1,trust_technical > majority class,False,4.0,0.998779296875,12

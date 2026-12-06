@@ -1,0 +1,424 @@
+/* TrustLens replay dashboard.
+   Theme variables (--bg, --surface, --text, ...) are injected as :root by
+   common.page_setup() from the active palette; nothing here hard-codes color.
+   Type: Libre Franklin for words, IBM Plex Mono for numbers.
+   Uppercase + letter spacing is allowed ONLY on the small labels above tiles. */
+
+@font-face { font-family: "TL Sans"; font-style: normal; font-weight: 100 900;
+  src: url("/app/static/fonts/librefranklin-var.woff2") format("woff2"); }
+@font-face { font-family: "TL Mono"; font-style: normal; font-weight: 400;
+  src: url("/app/static/fonts/plexmono-400.woff2") format("woff2"); }
+@font-face { font-family: "TL Mono"; font-style: normal; font-weight: 500;
+  src: url("/app/static/fonts/plexmono-500.woff2") format("woff2"); }
+@font-face { font-family: "TL Mono"; font-style: normal; font-weight: 600;
+  src: url("/app/static/fonts/plexmono-600.woff2") format("woff2"); }
+@font-face { font-family: "TL Mono"; font-style: italic; font-weight: 400;
+  src: url("/app/static/fonts/plexmono-italic-400.woff2") format("woff2"); }
+
+:root {
+  --mono: "TL Mono", "IBM Plex Mono", Consolas, monospace;
+  --sans: "TL Sans", "Libre Franklin", "Segoe UI", sans-serif;
+  --radius: 10px;
+  --radius-s: 8px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05);
+}
+
+/* ---- kill the stock chrome ---- */
+header[data-testid="stHeader"], #MainMenu, footer,
+div[data-testid="stToolbar"], div[data-testid="stDecoration"],
+div[data-testid="stStatusWidget"], .stDeployButton,
+[data-testid="stAppDeployButton"], [data-testid="manage-app-button"] {
+  display: none !important;
+}
+
+/* ---- base ---- */
+html { font-size: 16px; }
+html, body, [data-testid="stAppViewContainer"], .stApp {
+  background: var(--bg) !important;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+}
+.stApp p, .stApp li, .stApp label, .stApp span, .stApp div {
+  font-family: var(--sans);
+}
+.stApp td, .stApp th, .stApp input, .stApp textarea, .stApp select, .stApp button {
+  font-family: var(--sans);
+}
+[data-testid="stAppViewBlockContainer"],
+[data-testid="stMainBlockContainer"] {
+  padding: 4.6rem 2.6rem 4rem 2.6rem;
+  max-width: 1560px;
+}
+a, a:visited { color: var(--amber); text-decoration: none; }
+
+/* ---- top bar: logo, wordmark, one replay badge ---- */
+.tl-statusbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 99999999;
+  height: 48px; display: flex; align-items: center; gap: .9em;
+  padding: 0 1.3rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans); font-weight: 600; font-size: 15px;
+  color: var(--dim); white-space: nowrap; overflow: hidden;
+}
+.tl-statusbar .tl-logo { flex: 0 0 auto; display: block; }
+.tl-statusbar .tl-brand {
+  color: var(--text); font-weight: 800; font-size: 19px; letter-spacing: -.01em;
+}
+.tl-statusbar .tl-chip {
+  color: var(--amber); border: 1px solid var(--amber-dim);
+  border-radius: 999px; padding: .1rem .7rem; font-size: 12.5px;
+  margin-left: .3rem;
+}
+.tl-statusbar .tl-page { color: var(--dim); margin-left: .8rem; }
+.tl-statusbar .tl-right { margin-left: auto; color: var(--faint); font-weight: 400;
+  font-size: 13.5px; }
+
+/* theme toggle pinned to the top right, just below the status bar */
+.st-key-theme {
+  position: fixed; top: 58px; right: 1.1rem; z-index: 100000000;
+}
+.st-key-theme [data-testid="stRadioOption"] { margin-bottom: 0 !important; }
+
+/* ---- sidebar brand ---- */
+.tl-side-brand { display: flex; align-items: center; gap: .6rem;
+  margin: .1rem 0 1rem .1rem; }
+.tl-side-brand .w { font-weight: 800; font-size: 20px; color: var(--text);
+  letter-spacing: -.01em; }
+
+/* ---- footer line ---- */
+.tl-footline {
+  margin-top: 2.6rem; padding-top: .8rem;
+  border-top: 1px solid var(--rule);
+  font-size: 14px; color: var(--faint);
+}
+
+/* ---- typography ---- */
+.tl-title {
+  font-family: var(--sans); font-weight: 800; font-size: 32px;
+  color: var(--ice); margin: .2rem 0 .35rem 0; letter-spacing: -.015em;
+}
+.tl-h {
+  font-family: var(--sans); font-weight: 700; font-size: 21px;
+  color: var(--text);
+  border-bottom: 1px solid var(--rule); padding-bottom: .45rem;
+  margin: 2rem 0 1.1rem 0;
+}
+.tl-note { font-size: 14.5px; color: var(--dim); line-height: 1.65;
+  font-family: var(--sans); }
+.tl-note em { color: var(--text); font-style: italic; }
+.tl-warn {
+  border: 1px solid var(--rule); border-left: 3px solid var(--amber);
+  border-radius: var(--radius-s); padding: .8rem 1.1rem;
+  font-size: 14.5px; color: var(--text); background: var(--surface);
+  line-height: 1.65; margin: .7rem 0; font-family: var(--sans);
+  box-shadow: var(--shadow);
+}
+.tl-def {
+  font-size: 14px; color: var(--faint); border-top: 1px dotted var(--rule);
+  margin-top: 1rem; padding-top: .55rem; line-height: 1.6;
+}
+.tl-reveal {
+  border: 1px solid var(--rule); border-left: 3px solid var(--ice);
+  border-radius: var(--radius-s);
+  background: var(--surface); padding: .9rem 1.2rem; margin: .7rem 0;
+  font-size: 16px; line-height: 1.65; box-shadow: var(--shadow);
+}
+.tl-reveal .tag {
+  font-family: var(--sans); font-weight: 700; font-size: 11.5px;
+  text-transform: uppercase; letter-spacing: .12em; color: var(--ice);
+  display: block; margin-bottom: .35rem;
+}
+.tl-reveal .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.up-word { color: var(--up); font-weight: 600; }
+.down-word { color: var(--down); font-weight: 600; }
+
+/* ---- stat tiles: separate rounded cards ---- */
+.tl-statrow { display: flex; gap: .9rem; margin: .6rem 0; flex-wrap: wrap; }
+.tl-stat {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1rem 1.2rem .9rem 1.2rem;
+  flex: 1 1 0; min-width: 170px;
+}
+.tl-stat .v { font-family: var(--mono); font-variant-numeric: tabular-nums;
+  font-weight: 600; font-size: 38px; line-height: 1.12; color: var(--text);
+  white-space: nowrap; }
+.tl-stat .v.txt { font-family: var(--sans); font-weight: 800; font-size: 30px;
+  padding-top: .2rem; }
+.tl-stat .verdict { font-family: var(--sans); font-weight: 700; font-size: 17px;
+  margin-top: .3rem; line-height: 1.3; color: var(--dim); }
+.tl-stat .verdict.up { color: var(--up); }
+.tl-stat .verdict.down { color: var(--down); }
+.tl-stat .verdict.dim { color: var(--dim); font-weight: 600; font-size: 15px; }
+.tl-stat .v.amber { color: var(--amber); }
+.tl-stat .v.dim { color: var(--dim); }
+.tl-stat .v.up { color: var(--up); }
+.tl-stat .v.down { color: var(--down); }
+.tl-stat .l { /* the ONE place uppercase is allowed */
+  font-family: var(--sans); font-weight: 600; text-transform: uppercase;
+  letter-spacing: .12em; font-size: 12px; color: var(--dim);
+  margin-bottom: .45rem; }
+.tl-stat .c { font-size: 14px; color: var(--faint); margin-top: .45rem;
+  line-height: 1.5; font-family: var(--sans); }
+
+/* ---- dense tables: mono numbers, sans headers ---- */
+.tl-table { width: 100%; border-collapse: collapse; margin: .3rem 0; }
+.tl-table th {
+  font-family: var(--sans); font-weight: 600; font-size: 14px;
+  color: var(--dim); text-align: right;
+  padding: .4rem .65rem; border-bottom: 1px solid var(--rule);
+}
+.tl-table th:first-child, .tl-table td:first-child { text-align: left; padding-left: .2rem; }
+.tl-table td {
+  font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 15px;
+  padding: .38rem .65rem; text-align: right; color: var(--text);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.tl-table td.dim { color: var(--dim); }
+.tl-table td.amber { color: var(--amber); }
+.tl-table td.up { color: var(--up); }
+.tl-table td.down { color: var(--down); }
+
+/* ---- call card ---- */
+.tl-card {
+  border: 1px solid var(--rule); background: var(--surface);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.2rem 1.4rem; margin: .5rem 0;
+}
+.tl-card .row1 { display: flex; align-items: baseline; gap: 1.2em; }
+.tl-card .tkr { font-family: var(--mono); font-weight: 600; font-size: 32px;
+  color: var(--text); }
+.tl-card .dir-up { color: var(--up); font-weight: 700; font-size: 21px;
+  font-family: var(--sans); }
+.tl-card .dir-down { color: var(--down); font-weight: 700; font-size: 21px;
+  font-family: var(--sans); }
+.tl-card .when { margin-left: auto; color: var(--dim); font-size: 14.5px;
+  font-family: var(--mono); }
+.tl-card .grid { display: grid; grid-template-columns: repeat(6, 1fr);
+  gap: .45rem 1.4rem; margin-top: 1rem; }
+.tl-card .cell .k { font-family: var(--sans); font-weight: 600; font-size: 13px;
+  color: var(--faint); }
+.tl-card .cell .w { font-family: var(--mono); font-variant-numeric: tabular-nums;
+  font-size: 19px; font-weight: 500; color: var(--text); }
+.tl-card .cell .w.up { color: var(--up); }
+.tl-card .cell .w.down { color: var(--down); }
+.tl-card .cell .w.amber { color: var(--amber); }
+.tl-card .cell .w.dim { color: var(--dim); }
+
+/* ---- sidebar ---- */
+[data-testid="stSidebar"] {
+  background: var(--surface) !important;
+  border-right: 1px solid var(--rule);
+  width: 304px !important; min-width: 304px !important;
+}
+[data-testid="stSidebar"] .block-container,
+[data-testid="stSidebarUserContent"] { padding: 4rem 1.1rem 1rem 1.1rem; }
+[data-testid="stSidebar"] label, [data-testid="stSidebar"] p {
+  color: var(--dim) !important; font-size: 14.5px;
+}
+[data-testid="stSidebarCollapseButton"] { display: none !important; }
+
+/* all radios: hide the circle */
+.stRadio [data-testid="stRadioOption"] > div > div:first-child { display: none; }
+.stRadio [data-testid="stRadioOption"] { cursor: pointer; }
+
+/* nav radio (key="nav") -> vertical menu */
+.st-key-nav [data-testid="stRadioOption"] {
+  padding: .5rem .7rem; margin: 0 0 .15rem 0; width: 100%;
+  border-left: 3px solid transparent; border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}
+.st-key-nav [data-testid="stRadioOption"] p {
+  font-family: var(--sans) !important; font-weight: 600;
+  font-size: 16.5px !important; color: var(--dim) !important;
+}
+.st-key-nav [data-testid="stRadioOption"][data-selected="true"] {
+  border-left: 3px solid var(--amber); background: var(--surface2);
+}
+.st-key-nav [data-testid="stRadioOption"][data-selected="true"] p {
+  color: var(--amber) !important;
+}
+
+/* segmented radios (theme key="theme", horizon key="hz", model key="model") */
+.st-key-model [data-testid="stRadioOption"] { margin-bottom: .3rem !important; }
+.st-key-model [data-testid="stRadioOption"],
+.st-key-theme [data-testid="stRadioOption"],
+.st-key-hz [data-testid="stRadioOption"] {
+  border: 1px solid var(--rule); background: var(--surface2);
+  border-radius: var(--radius-s);
+  padding: .26rem .9rem; margin: 0 .35rem 0 0;
+}
+.st-key-model [data-testid="stRadioOption"] p,
+.st-key-theme [data-testid="stRadioOption"] p,
+.st-key-hz [data-testid="stRadioOption"] p {
+  font-family: var(--sans) !important; font-weight: 600;
+  font-size: 14px !important; color: var(--dim) !important;
+}
+.st-key-model [data-testid="stRadioOption"][data-selected="true"],
+.st-key-theme [data-testid="stRadioOption"][data-selected="true"],
+.st-key-hz [data-testid="stRadioOption"][data-selected="true"] {
+  border-color: var(--amber); background: var(--surface);
+}
+.st-key-model [data-testid="stRadioOption"][data-selected="true"] p,
+.st-key-theme [data-testid="stRadioOption"][data-selected="true"] p,
+.st-key-hz [data-testid="stRadioOption"][data-selected="true"] p {
+  color: var(--amber) !important;
+}
+
+/* widget labels: sentence case sans */
+[data-testid="stWidgetLabel"] p {
+  font-family: var(--sans) !important; font-weight: 600;
+  font-size: 14px !important; color: var(--dim) !important;
+}
+
+/* selectbox / inputs: mono (they hold tickers, dates, ids) */
+.stSelectbox [role="group"], .stNumberInput [role="group"],
+[data-baseweb="select"] > div {
+  background: var(--bg) !important; border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-s) !important; min-height: 38px;
+}
+.stSelectbox input, .stNumberInput input, .stTextInput input, .stDateInput input {
+  background: var(--bg) !important; border-color: var(--rule) !important;
+  border-radius: var(--radius-s) !important; color: var(--text) !important;
+  font-family: var(--mono) !important; font-size: 15px !important;
+}
+.stSelectbox [role="group"] input, .stNumberInput [role="group"] input {
+  background: transparent !important; border: none !important;
+}
+.stSelectbox svg, .stNumberInput svg, [data-baseweb="select"] svg { fill: var(--dim); }
+[data-testid="stDateInputField"] {
+  background: var(--bg) !important; border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-s) !important; min-height: 38px;
+}
+[data-testid="stDateInputField"] div, [data-testid="stDateInputField"] span {
+  font-family: var(--mono) !important; color: var(--text);
+  background: transparent !important; font-size: 14.5px;
+}
+.stNumberInput [role="group"] button {
+  background: var(--surface2) !important; color: var(--text) !important;
+  border: none !important; border-left: 1px solid var(--rule) !important;
+  border-radius: 0 !important;
+}
+
+/* dropdown / popover lists (react-aria and baseweb) */
+.react-aria-Popover, [data-baseweb="popover"] > div,
+[data-baseweb="popover"] [role="listbox"], [data-baseweb="menu"] {
+  background: var(--surface2) !important; border: 1px solid var(--rule) !important;
+  border-radius: var(--radius-s) !important;
+}
+.react-aria-Popover [role="option"], [data-baseweb="popover"] [role="option"],
+[data-baseweb="menu"] li {
+  font-family: var(--mono) !important; font-size: 14.5px !important;
+  color: var(--text) !important; background: var(--surface2) !important;
+}
+.react-aria-Popover [role="option"][data-focused],
+.react-aria-Popover [role="option"][data-selected],
+[data-baseweb="popover"] [role="option"][aria-selected="true"],
+[data-baseweb="popover"] [role="option"]:hover {
+  background: var(--rule) !important; color: var(--amber) !important;
+}
+
+/* the date-picker calendar renders in its own portal */
+[data-testid="stDateInputCalendar"],
+[data-testid="stDateInputCalendar"] [role="application"] {
+  background: var(--surface2) !important; color: var(--text) !important;
+  border-radius: var(--radius-s) !important;
+  font-family: var(--mono) !important;
+}
+[data-testid="stDateInputCalendar"] [role="application"] {
+  border: 1px solid var(--rule) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .25) !important;
+}
+[data-testid="stDateInputCalendar"] div,
+[data-testid="stDateInputCalendar"] span,
+[data-testid="stDateInputCalendar"] button {
+  color: var(--text) !important; font-family: var(--mono) !important;
+}
+[data-testid="stDateInputCalendar"] button {
+  background: transparent !important; border-color: var(--rule) !important;
+}
+[data-testid="stDateInputCalendar"] svg { fill: var(--dim) !important;
+  color: var(--dim) !important; }
+[data-testid="stDateInputCalendar"] [data-outside-month],
+[data-testid="stDateInputCalendar"] [data-outside-month] *,
+[data-testid="stDateInputCalendar"] [aria-disabled="true"],
+[data-testid="stDateInputCalendar"] [aria-disabled="true"] *,
+[data-testid="stDateInputCalendar"] [data-disabled],
+[data-testid="stDateInputCalendar"] [data-disabled] * {
+  color: var(--faint) !important;
+}
+[data-testid="stDateInputCalendar"] [role="gridcell"] [data-hovered],
+[data-testid="stDateInputCalendar"] [role="gridcell"] [data-focused] {
+  background: var(--rule) !important; border-radius: var(--radius-s) !important;
+}
+[data-testid="stDateInputCalendar"] [data-selected],
+[data-testid="stDateInputCalendar"] [data-selected] *,
+[data-testid="stDateInputCalendar"] [aria-selected="true"] > div {
+  background: var(--amber) !important; color: var(--bg) !important;
+  border-radius: var(--radius-s) !important;
+}
+
+/* calendar popover (react-aria and baseweb) */
+.react-aria-Popover [role="grid"], .react-aria-Popover [role="application"],
+.react-aria-Popover header {
+  background: var(--surface2) !important; color: var(--text) !important;
+  font-family: var(--mono) !important;
+}
+.react-aria-Popover [role="gridcell"] div, .react-aria-Popover button {
+  color: var(--text); font-family: var(--mono) !important;
+}
+.react-aria-Popover [role="gridcell"] [data-selected],
+.react-aria-Popover [data-selected="true"] {
+  background: var(--amber) !important; color: var(--bg) !important;
+  border-radius: var(--radius-s) !important;
+}
+
+/* slider */
+.stSlider [data-baseweb="slider"] div[role="slider"] {
+  background: var(--amber) !important; border-color: var(--amber) !important;
+  box-shadow: none !important; border-radius: 3px !important;
+  height: 16px; width: 9px;
+}
+.stSlider [data-testid="stSliderThumbValue"] { color: var(--amber) !important;
+  font-family: var(--mono) !important; font-size: 12.5px; }
+.stSlider [data-testid="stSliderTickBarMin"],
+.stSlider [data-testid="stSliderTickBarMax"] { color: var(--faint) !important;
+  font-family: var(--mono) !important; font-size: 11.5px; }
+
+/* buttons: flat, rounded, sentence case */
+.stButton button {
+  background: var(--surface2) !important; color: var(--text) !important;
+  border: 1px solid var(--rule) !important; border-radius: var(--radius-s) !important;
+  font-family: var(--sans) !important; font-weight: 600;
+  font-size: 14.5px !important; padding: .38rem 1rem;
+  transition: background-color .12s ease, color .12s ease;
+}
+.stButton button:hover {
+  background: var(--rule) !important; color: var(--amber) !important;
+  border-color: var(--amber-dim) !important;
+}
+.stButton button:focus { box-shadow: none !important; }
+
+/* spacing */
+[data-testid="stVerticalBlock"] { gap: .65rem; }
+hr { border-color: var(--rule) !important; }
+
+/* chart frame */
+[data-testid="stPlotlyChart"] {
+  border: 1px solid var(--rule); background: var(--surface);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  overflow: hidden; padding: .4rem .2rem 0 .2rem;
+}
+[data-testid="stDataFrame"] { border: 1px solid var(--rule) !important; }
+
+/* ---- journey timeline (Evidence page) ---- */
+.tl-step { display: flex; gap: 1rem; border-left: 2px solid var(--rule);
+  padding: .1rem 0 1rem 1.1rem; margin-left: .5rem; }
+.tl-step:last-child { padding-bottom: .3rem; }
+.tl-step .n { flex: 0 0 auto; font-family: var(--mono);
+  font-variant-numeric: tabular-nums; color: var(--amber); font-weight: 600;
+  font-size: 15px; width: 1.3rem; }
+.tl-step .t { font-size: 15px; line-height: 1.65; color: var(--text);
+  font-family: var(--sans); }
+.tl-step .t b { color: var(--ice); }

@@ -1,0 +1,7 @@
+run_at,script,status,question,windows,signals,n_results,any_significant_block_boot
+2026-09-06T20:06:08+00:00,cross_sectional.py,EXPLORATORY,"does the trust spread rank stocks cross sectionally, the way arXiv:2504.10078 evaluates","training and test, both always reported","spread_top_bot, signal_unweighted",8,True
+2026-09-06T20:07:56+00:00,cross_sectional.py,EXPLORATORY,"does the trust spread rank stocks cross sectionally, the way arXiv:2504.10078 evaluates","training and test, both always reported","spread_top_bot, signal_unweighted",10,True
+2026-09-06T23:04:59+00:00,regime_analysis.py,EXPLORATORY,is the trust advantage correlated with objective market conditions across the 12 rounds,"12 walk forward rounds, 2020 to 2022","trust minus sentiment, macro AUC",16,False
+2026-09-06T23:13:33+00:00,regime_analysis.py,EXPLORATORY,is the trust advantage correlated with objective market conditions across the 12 rounds,"12 walk forward rounds, 2020 to 2022","trust minus sentiment, macro AUC",20,False
+2026-09-07T00:16:58+00:00,shrinkage_test.py,PRE-REGISTERED 7 Sep,does shrinking sparse authors toward the base rate improve the trust ranking,"12 quarterly cutoffs, 2020 to 2022","raw, eb, wilson",36,False
+2026-09-07T00:49:59+00:00,tune.py,EXPLORATORY DEVELOPMENT SWEEP,"which input, cleaning and target choices raise the gap over the plain crowd","training and test, both always reported","spread, abs_spread, top_only, unweighted, exp, abn_volume, trusted_share",2016,False

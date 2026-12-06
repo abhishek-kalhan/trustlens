@@ -1,0 +1,12 @@
+metric,value
+rank_correlation,0.6692370181991448
+same_decile_share,0.3298370481363551
+top_decile_overlap,0.5777153558052435
+corr_bullshare_raw,-0.07425541909931553
+corr_bullshare_adj,-0.07784717575312443
+gap[raw hit rate|raw future acc],0.019784405584581166
+gap[raw hit rate|adjusted future acc],0.01267601482838887
+gap[market adjusted|raw future acc],0.01270528992919251
+gap[market adjusted|adjusted future acc],0.01748235679496002
+gap_difference_like_for_like,-0.0023020487896211472
+verdict,fails

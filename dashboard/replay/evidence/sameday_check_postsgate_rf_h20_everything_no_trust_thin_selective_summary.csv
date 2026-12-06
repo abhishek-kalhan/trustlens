@@ -1,0 +1,4 @@
+cell,horizon,arm,model,coverage,acc,up,best_const,sell_prec,buy_prec,n,rounds,ahead
+thin,20,everything_no_trust,rf,0.1,0.6436,0.435,0.6219,0.6862,0.5679,1036.3571,14,9
+thin,20,everything_no_trust,rf,0.2,0.6221,0.443,0.6115,0.6643,0.5597,1903.9286,14,10
+thin,20,everything_no_trust,rf,0.5,0.5933,0.4509,0.6123,0.6351,0.5355,4163.0,14,6

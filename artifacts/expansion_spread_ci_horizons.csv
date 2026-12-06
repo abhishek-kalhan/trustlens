@@ -1,0 +1,7 @@
+# EXPLORATORY horizon extension; the declared horizons remain 1, 3, 20 (see expansion_spread_ci.csv)
+horizon,gap,ci_lo,ci_hi,p,draws,cell,method,rounds_used,wins
+1,0.027313671569388354,0.022400514618947483,0.0318026796078336,0.001,1000,power300,clustered bootstrap over whole tickers,16,15
+3,0.03433721097160114,0.028103335602164162,0.040363123425773514,0.001,1000,power300,clustered bootstrap over whole tickers,16,14
+20,0.056930922980159115,0.04575569795152344,0.06765353374219732,0.001,1000,power300,clustered bootstrap over whole tickers,16,15
+30,0.06243054171618649,0.04897754830461875,0.07567365069991279,0.001,1000,power300,clustered bootstrap over whole tickers,16,16
+40,0.06996901618740894,0.05566333313766061,0.08438284975003062,0.001,1000,power300,clustered bootstrap over whole tickers,16,16

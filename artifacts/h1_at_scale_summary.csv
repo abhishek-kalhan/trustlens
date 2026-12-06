@@ -1,0 +1,8 @@
+scope,bins,gap_pts,ci_lo,ci_hi,p,quarters_positive,quarters,sign_test_p,mean_scored_authors
+CONTROL 38 stocks,deciles,1.3613,0.3711,2.4659,0.004,10,12,0.0193,45413
+all 854,deciles,5.983,4.5057,7.4258,0.0,15,16,0.0003,146068
+all 854,thirds,6.2298,4.99,7.4365,0.0,16,16,0.0,146068
+Busy 300,deciles,5.8159,4.2914,7.3694,0.0,15,16,0.0003,146068
+Busy 300,thirds,6.0366,4.7298,7.3212,0.0,16,16,0.0,146068
+Quiet 554,deciles,7.0078,5.8399,8.2217,0.0,16,16,0.0,146068
+Quiet 554,thirds,7.7779,7.1633,8.4664,0.0,16,16,0.0,146068
