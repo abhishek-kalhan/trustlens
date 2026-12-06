@@ -6,7 +6,7 @@ TrustLens scores every StockTwits author on how often their past bullish and bea
 
 M.S. Computer Science capstone, Full Sail University, 2026.
 
-**Live dashboard:** [abhishek-kalhan-trustlens.streamlit.app](https://abhishek-kalhan-trustlens.streamlit.app/)
+**Live dashboard:** [trustlens-5tvv3br4k6zedchqvyznat.streamlit.app](https://trustlens-5tvv3br4k6zedchqvyznat.streamlit.app/)
 It replays 2022: pick a stock and a date, and you see only what the model could have known that day, then what actually happened next. Nothing on it is a live prediction. (Free Streamlit apps go to sleep, so the first load can take a minute.)
 
 ---
